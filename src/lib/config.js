@@ -2,6 +2,7 @@ export const siteConfig = {
   name: 'Ellison',
   tagline: 'Beauty • Retail • Fitness • Real Estate',
   email: 'info@ellison.com',
-  phone: '+1 (234) 567-8900',
-  address: '123 Lifestyle Avenue, Your City',
+  phone: '+234 801 234 5678',
+  address: 'Barumark Estate, Wuye, Abuja, Nigeria',
+  mapQuery: 'Barumark+Estate+Wuye+Abuja+Nigeria',
 }
