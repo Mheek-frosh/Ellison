@@ -5,4 +5,9 @@ export const siteConfig = {
   phone: '+234 801 234 5678',
   address: 'Barumark Estate, Wuye, Abuja, Nigeria',
   mapQuery: 'Barumark+Estate+Wuye+Abuja+Nigeria',
+  social: {
+    facebook: 'https://facebook.com',
+    instagram: 'https://instagram.com',
+    twitter: 'https://twitter.com',
+  },
 }
