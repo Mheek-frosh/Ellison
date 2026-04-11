@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
+// Array containing the core values to be mapped over in the Values section
 const values = [
   { title: 'Quality', desc: 'We never compromise on the quality of our services and products.', icon: '★' },
   { title: 'Community', desc: "We're committed to serving and strengthening our community.", icon: '♥' },
   { title: 'Innovation', desc: 'We continuously improve to bring you the best experience.', icon: '◆' },
 ]
 
+// Array of milestones representing the timeline of the company
 const milestones = [
   { year: '2015', title: 'Founded', desc: 'Ellison opened its doors in Wuye, Abuja.' },
   { year: '2018', title: 'Expanded', desc: 'Added Gym and Real Estate divisions.' },
@@ -14,6 +16,7 @@ const milestones = [
   { year: '2025', title: 'Today', desc: 'Your trusted lifestyle destination.' },
 ]
 
+// Statistics to highlight company achievements
 const stats = [
   { value: '10+', label: 'Years of Service' },
   { value: '5000+', label: 'Happy Clients' },
@@ -21,12 +24,19 @@ const stats = [
   { value: '4', label: 'Services Under One Roof' },
 ]
 
+// Framer motion variants for animating parent container lists sequentially
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } }
+// Framer motion variants for animating individual child elements
 const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } }
 
+/**
+ * About Page Component
+ * Renders the about page with hero banner, company story, statistics, timeline, and values.
+ */
 export default function About() {
   return (
     <>
+      {/* Hero Section: Displays the main title and introductory text with background image */}
       <section className="relative h-[50vh] min-h-[360px] flex items-center justify-center text-center text-white overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 1.1 }}
