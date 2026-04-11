@@ -2,25 +2,41 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { siteConfig } from '../lib/config'
 
+/**
+ * Contact Page Component
+ * Displays a contact form, google maps iframe, and company contact information.
+ */
 export default function Contact() {
+  // State for tracking form input fields
   const [form, setForm] = useState({ name: '', email: '', phone: '', service: '', message: '' })
+  // State for tracking form submission status ('sending', 'success', or null)
   const [status, setStatus] = useState(null)
 
+  /**
+   * Handles contact form submission
+   * Mocks a network request by waiting 800ms before displaying success status
+   */
   const handleSubmit = (e) => {
     e.preventDefault()
     setStatus('sending')
     setTimeout(() => {
       setStatus('success')
+      // Reset form fields after successful submission
       setForm({ name: '', email: '', phone: '', service: '', message: '' })
     }, 800)
   }
 
+  /**
+   * Updates form state upon user input changes
+   */
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
+  // Google Maps embed URL with a dynamic query driven by site configuration
   const mapUrl = `https://maps.google.com/maps?q=${siteConfig.mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`
 
   return (
     <>
+      {/* Hero Section: Header displaying the page title and background image */}
       <section className="relative h-[45vh] min-h-[320px] flex items-center justify-center text-center text-white">
         <motion.div
           initial={{ opacity: 0 }}
