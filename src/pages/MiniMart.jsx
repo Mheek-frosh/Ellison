@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import PageHero from '../components/PageHero'
 
+// Array containing the various item sub-categories offered at the Mini Mart
 const categories = [
   { title: 'Fresh Produce', desc: 'Daily delivery of fresh fruits, vegetables and salad greens.', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600', icon: '🥬' },
   { title: 'Dairy & Beverages', desc: 'Milk, yogurt, juices, soft drinks and energy drinks.', image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600', icon: '🥛' },
@@ -9,16 +10,26 @@ const categories = [
   { title: 'Convenience Items', desc: 'Toiletries, basic pharmacy, magazines and more.', image: 'https://images.unsplash.com/photo-1555529906-3b8131fcf438?w=600', icon: '🧴' },
 ]
 
+// Array defining the key features of the Mini Mart
 const features = [
   { icon: '⏰', title: 'Extended Hours', desc: '7 AM - 10 PM daily' },
   { icon: '💰', title: 'Member Discounts', desc: '5% off for members' },
   { icon: '📍', title: 'Prime Location', desc: 'Barumark Estate, Wuye' },
 ]
 
+// Constant defining the operational hours of the Mini Mart
 const hours = ['Mon - Sun: 7:00 AM - 10:00 PM']
+
+// Framer motion variants for staggering child elements sequentially
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } }
+
+// Framer motion variants for individual visual element sliding animation
 const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } }
 
+/**
+ * MiniMart Page Component
+ * Renders the Mini Mart sub-page, showcasing its products, features, categories, and opening hours.
+ */
 export default function MiniMart() {
   return (
     <>
