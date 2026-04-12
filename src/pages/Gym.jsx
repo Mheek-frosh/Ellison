@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import PageHero from '../components/PageHero'
 
+// Array containing the various facilities and services offered at the Gym
 const facilities = [
   {
     title: 'Cardio Zone',
@@ -25,6 +26,7 @@ const facilities = [
   },
 ]
 
+// Array defining the weekly group class schedule and timings
 const classes = [
   { name: 'Morning Yoga', time: '6:00 AM', days: 'Mon, Wed, Fri' },
   { name: 'HIIT', time: '5:30 PM', days: 'Tue, Thu' },
@@ -32,11 +34,18 @@ const classes = [
   { name: 'Zumba', time: '6:00 PM', days: 'Wed, Fri' },
 ]
 
+// Constant defining the operational hours of the Gym
 const hours = ['Mon - Fri: 5:30 AM - 10:00 PM', 'Sat - Sun: 7:00 AM - 8:00 PM']
 
+// Framer motion variants for staggering the list of facilities horizontally
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } }
+// Framer motion variants for animating individual facility cards smoothly
 const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } }
 
+/**
+ * Gym Page Component
+ * Renders the Gym sub-page including hero header, facilities, class schedule, and gym hours.
+ */
 export default function Gym() {
   return (
     <>
