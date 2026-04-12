@@ -1,9 +1,14 @@
 import { motion } from 'framer-motion'
 import { siteConfig } from '../lib/config'
 
+/**
+ * Privacy Policy Page Component
+ * Displays the privacy policy details and last updated date.
+ */
 export default function Privacy() {
   return (
     <>
+      {/* Hero Section: Displays the page title with a dark background gradient */}
       <section className="relative h-[40vh] min-h-[280px] flex items-center justify-center text-center text-white">
         <motion.div
           initial={{ opacity: 0 }}
@@ -24,6 +29,7 @@ export default function Privacy() {
         </div>
       </section>
 
+      {/* Content Section: Displays the last updated date and policy details */}
       <section className="py-20 px-6">
         <div className="max-w-3xl mx-auto">
           <motion.p
