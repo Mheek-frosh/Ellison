@@ -2,6 +2,10 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import PageHero from '../components/PageHero'
 
+/**
+ * Array of real estate services offered.
+ * Each object contains details for a specific service including title, description, image, and icon.
+ */
 const services = [
   {
     title: 'Buy',
@@ -29,17 +33,40 @@ const services = [
   },
 ]
 
+/**
+ * Array of featured real estate locations.
+ * Highlights key areas with names, descriptions, and visuals.
+ */
 const featuredAreas = [
   { name: 'Barumark Estate', desc: 'Where Ellison calls home', image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400' },
   { name: 'Wuye District', desc: 'Prime Abuja location', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400' },
   { name: 'Abuja Metro', desc: 'City-wide coverage', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400' },
 ]
 
+/**
+ * Business operating hours across the week.
+ */
 const hours = ['Mon - Fri: 9:00 AM - 6:00 PM', 'Sat: 10:00 AM - 4:00 PM']
 
+/**
+ * Framer Motion animation variants for staggered container animations.
+ */
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } }
+
+/**
+ * Framer Motion animation variants for individual child items.
+ */
 const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } }
 
+/**
+ * RealEstate Page Component
+ * 
+ * Renders the primary real estate page displaying company services,
+ * highlighted properties/areas, and call-to-action sections.
+ * Utilizes framer-motion components for scroll entry animations.
+ * 
+ * @returns {JSX.Element} The rendered Real Estate page layout
+ */
 export default function RealEstate() {
   return (
     <>
