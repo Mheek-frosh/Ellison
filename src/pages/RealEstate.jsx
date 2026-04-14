@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import PageHero from '../components/PageHero'
@@ -44,6 +45,24 @@ const featuredAreas = [
 ]
 
 /**
+ * Array of featured individual properties.
+ */
+const featuredProperties = [
+  { id: 1, title: 'Luxury Villa', location: 'Maitama, Abuja', price: '₦450,000,000', beds: 5, baths: 6, sqft: '6,200', image: 'https://images.unsplash.com/photo-1613490900234-fc0b38c03799?w=600' },
+  { id: 2, title: 'Modern Apartment', location: 'Wuse 2, Abuja', price: '₦120,000,000', beds: 3, baths: 3, sqft: '2,400', image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600' },
+  { id: 3, title: 'Cozy Duplex', location: 'Gwarinpa, Abuja', price: '₦85,000,000', beds: 4, baths: 4, sqft: '3,100', image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600' },
+]
+
+/**
+ * Array of client testimonials.
+ */
+const testimonials = [
+  { id: 1, name: 'Chukwudi N.', role: 'Home Buyer', text: 'Ellison made finding my dream home in Wuye completely stress-free. Highly recommended!' },
+  { id: 2, name: 'Amina S.', role: 'Property Investor', text: 'The property management service is top-notch. I never have to worry about my tenants.' },
+  { id: 3, name: 'David O.', role: 'Home Seller', text: 'They sold my house in Maitama within weeks for a great price.' },
+]
+
+/**
  * Business operating hours across the week.
  */
 const hours = ['Mon - Fri: 9:00 AM - 6:00 PM', 'Sat: 10:00 AM - 4:00 PM']
@@ -68,6 +87,9 @@ const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } }
  * @returns {JSX.Element} The rendered Real Estate page layout
  */
 export default function RealEstate() {
+  const [searchQuery, setSearchQuery] = useState('')
+  const [propertyType, setPropertyType] = useState('All')
+
   return (
     <>
       <PageHero
@@ -104,6 +126,31 @@ export default function RealEstate() {
               </Link>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Property Search Bar */}
+      <section className="py-8 px-6 bg-white border-b border-gray-100">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-4">
+          <input
+            type="text"
+            placeholder="Search by location or property name..."
+            className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          <select 
+            className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-accent bg-white"
+            value={propertyType}
+            onChange={(e) => setPropertyType(e.target.value)}
+          >
+            <option value="All">All Types</option>
+            <option value="Buy">For Sale</option>
+            <option value="Rent">For Rent</option>
+          </select>
+          <button className="bg-accent text-ink font-semibold px-8 py-3 rounded-lg hover:bg-accent/90">
+            Search
+          </button>
         </div>
       </section>
 
@@ -151,8 +198,63 @@ export default function RealEstate() {
         </div>
       </section>
 
-      {/* Featured Areas */}
+      {/* Featured Properties */}
       <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="text-accent text-sm font-semibold tracking-[0.2em] uppercase">Exclusive Listings</span>
+            <h2 className="font-serif text-3xl font-semibold text-ink mt-3">Featured Properties</h2>
+          </motion.div>
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="grid md:grid-cols-3 gap-8"
+          >
+            {featuredProperties.map((p) => (
+              <motion.div
+                key={p.id}
+                variants={item}
+                className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group"
+              >
+                <div className="aspect-[4/3] overflow-hidden relative">
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-4 right-4 bg-ink text-white font-semibold px-3 py-1 rounded-full text-sm">
+                    {p.price}
+                  </div>
+                </div>
+                <div className="p-6 border-b border-gray-100">
+                  <h3 className="font-serif text-xl font-semibold text-ink mb-1">{p.title}</h3>
+                  <p className="text-gray-500 text-sm mb-4">📍 {p.location}</p>
+                  <div className="flex justify-between text-gray-500 text-sm">
+                    <span>🛏️ {p.beds} Beds</span>
+                    <span>🛁 {p.baths} Baths</span>
+                    <span>📐 {p.sqft} sqft</span>
+                  </div>
+                </div>
+                <div className="p-4 bg-gray-50 text-center">
+                  <Link to="/contact" className="text-accent font-semibold hover:text-ink transition-colors">
+                    View Details →
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Featured Areas */}
+      <section className="py-20 px-6 bg-cream">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -186,6 +288,43 @@ export default function RealEstate() {
                 <div className="bg-white p-6 border-t-4 border-accent">
                   <h3 className="font-serif text-xl font-semibold text-ink mb-2">{a.name}</h3>
                   <p className="text-gray-500">{a.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Client Testimonials */}
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="text-accent text-sm font-semibold tracking-[0.2em] uppercase">What People Say</span>
+            <h2 className="font-serif text-3xl font-semibold text-ink mt-3">Client Testimonials</h2>
+          </motion.div>
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="grid md:grid-cols-3 gap-8"
+          >
+            {testimonials.map((t) => (
+              <motion.div
+                key={t.id}
+                variants={item}
+                className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 relative"
+              >
+                <div className="text-accent text-4xl mb-4">"</div>
+                <p className="text-gray-600 mb-6 italic">"{t.text}"</p>
+                <div>
+                  <h4 className="font-serif font-semibold text-ink">{t.name}</h4>
+                  <p className="text-gray-400 text-sm">{t.role}</p>
                 </div>
               </motion.div>
             ))}
